@@ -776,10 +776,16 @@ const ICONS = {
   pulse: '<path d="M3 12h4l2.2-6 3.6 12 2.4-6H21"/>',
   bot: '<rect x="4" y="7" width="16" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/>',
   app: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h4"/>',
+  doc: '<path d="M14 2.5H6.5A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
 };
 
 const research = [
+  {t:"CIRCA: Disinhibitory Interneuron Routing for Context-Dependent Continual Learning, Tested against Mouse Visual Cortex",w:"2026",s:"Md. Faisal Sheikh, Md. Abdul Wahid · AAAI 2027 Workshop: Neuro for AI & AI for Neuro (NeuroAI 2.0) · accepted, archival",
+   d:"A trainable VIP-SST-PV-E disinhibitory microcircuit on top of frozen CLIP that routes conflicting, language-cued contexts to separate dendritic branches without task labels, and compares its cell-type novelty signatures against two-photon recordings from the Allen Brain Observatory.",
+   k:["Continual learning","CLIP","NeuroAI","Dendritic routing","Allen Brain Observatory"],
+   stats:["48.4% vs 25.8% (fine-tuning) on Context-Conflict CIFAR-100"],
+   p:"https://openreview.net/forum?id=2bEOtWUxPr",pLabel:"Paper (OpenReview)",badge:"Publication · AAAI 2027 Workshop",ic:"doc",featured:true},
   {t:"Temporal action segmentation",w:"2026 – Present",s:"Directed research (CSE498R) · supervised by Dr. Riasat Khan · team project",
    d:"Working on temporal action segmentation of long, untrimmed surgical videos using MS-TCN++ and FACT temporal models on a single GPU, studying how video encoders and LoRA adaptation affect frame-level accuracy and boundary timing.",
    k:["MS-TCN++","FACT","LoRA","Surgical video"],badge:"Video understanding · CSE498R",ic:"video",live:true,featured:true},
@@ -825,7 +831,10 @@ const card = x => {
   const head = '<div class="card-top"><span class="tag">' + tagSvg(x.ic) + esc(x.badge) + '</span>' + (x.live ? '<span class="ongoing"><i></i>Ongoing</span>' : '') + '</div>';
   const stats = x.stats ? '<div class="kpis">' + x.stats.map(s => '<span>' + esc(s) + '</span>').join('') + '</div>' : '';
   const chips = '<div class="kw">' + x.k.map(k => '<span>' + esc(k) + '</span>').join('') + '</div>';
-  const links = x.g ? '<div class="links"><a class="clink" href="' + esc(x.g) + '" target="_blank" rel="noopener noreferrer">' + ghSvg + esc(x.gLabel || 'Code') + '</a>' + (x.g2 ? '<a class="clink" href="' + esc(x.g2) + '" target="_blank" rel="noopener noreferrer">' + ghSvg + 'BERT code</a>' : '') + '</div>' : '';
+  const docSvg = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.doc + '</svg>';
+  const paper = x.p ? '<a class="clink" href="' + esc(x.p) + '" target="_blank" rel="noopener noreferrer">' + docSvg + esc(x.pLabel || 'Paper') + '</a>' : '';
+  const code = x.g ? '<a class="clink" href="' + esc(x.g) + '" target="_blank" rel="noopener noreferrer">' + ghSvg + esc(x.gLabel || 'Code') + '</a>' + (x.g2 ? '<a class="clink" href="' + esc(x.g2) + '" target="_blank" rel="noopener noreferrer">' + ghSvg + 'BERT code</a>' : '') : '';
+  const links = (paper || code) ? '<div class="links">' + paper + code + '</div>' : '';
   const body = '<div class="card-main">' + head + '<h3>' + esc(x.t) + '</h3><p class="m">' + esc(x.s) + ' · ' + esc(x.w) + '</p><p class="desc">' + esc(x.d) + '</p>' + stats + '</div>';
   const foot = '<div class="f">' + chips + links + '</div>';
   return '<article class="card glass spot' + (x.featured ? ' featured' : '') + '">' + body + foot + '</article>';
